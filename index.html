@@ -166,6 +166,10 @@
     .card-accent { border-left: 4px solid var(--cyan); }
     .card-emerald { border-left: 4px solid var(--emerald); }
     .card-purple { border-left: 4px solid var(--purple); }
+    .card-kickstarter {
+      border-left: 4px solid #05CE78;
+      background: linear-gradient(145deg, #111827 0%, #071915 100%);
+    }
 
     .row-between {
       display: flex;
@@ -202,6 +206,7 @@
     .pill-badge.cyan { color: #67E8F9; }
     .pill-badge.emerald { color: var(--emerald); }
     .pill-badge.rose { color: #FDA4AF; border-color: rgba(244, 63, 94, 0.45); }
+    .pill-badge.ks { color: #05CE78; border-color: rgba(5, 206, 120, 0.45); }
 
     /* External LED Board Preview */
     .led-board {
@@ -445,11 +450,20 @@
       cursor: pointer;
       background: linear-gradient(90deg, var(--cyan), var(--emerald));
       color: #042F2E;
+      display: block;
+      text-align: center;
+      text-decoration: none;
     }
 
     .btn-full.emerald {
       background: var(--emerald);
       color: #042F2E;
+    }
+
+    .btn-full.kickstarter {
+      background: #05CE78;
+      color: #032617;
+      font-weight: 800;
     }
 
     .btn-full.secondary {
@@ -861,6 +875,25 @@
           <p id="ai-plan-text"></p>
           <div id="schedule-pills" class="schedule-grid"></div>
         </div>
+      </div>
+
+      <!-- Kickstarter Campaign Link Card -->
+      <div class="card card-kickstarter">
+        <div class="row-between mb-8">
+          <div>
+            <h3>🚀 Back StatinSips on Kickstarter</h3>
+            <p class="subtext">Pre-order early-bird bottles &amp; view our campaign page</p>
+          </div>
+          <span class="pill-badge ks">LIVE CAMPAIGN</span>
+        </div>
+        <a
+          href="https://claude.ai/artifact/TYinWF57aRTqhWR1Z8KCki"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-full kickstarter"
+        >
+          🌱 Visit Official Kickstarter Page ↗
+        </a>
       </div>
     </section>
 
