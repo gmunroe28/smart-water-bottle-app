@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StatinSips | Smart Hydration &amp; Privacy-First Wearable</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#070B14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="StatinSips" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
@@ -760,7 +765,7 @@
           <span class="legend-item"><span class="dot-emerald"></span>Bottle Level (<span id="bottle-pct-label">60%</span>)</span>
         </div>
 
-        <!-- Manual Sip Fallback Controls (Shown when AI is declined or for quick logging) -->
+        <!-- Manual Sip Fallback Controls -->
         <div id="manual-tracker-box" class="hidden">
           <div class="sip-grid">
             <button type="button" class="btn-sip" data-manual-sip="150">+150 ml<span>Manual Sip</span></button>
@@ -979,7 +984,7 @@
         <p id="privacy-feedback-msg" class="subtext mt-8" style="text-align: center;"></p>
       </div>
 
-      <!-- IoT Security & Privacy Label (Prompt 4) -->
+      <!-- IoT Security & Privacy Label -->
       <div class="card">
         <h3>📋 IoT Security &amp; Privacy Label</h3>
         <p class="subtext">Standardized transparency disclosure for StatinSips</p>
@@ -1649,6 +1654,12 @@
               y1: { position: 'right', min: 80, max: 100, grid: { display: false }, ticks: { color: '#34D399', font: { size: 10 } } }
             }
           }
+        });
+      }
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js').catch((err) => {
+          console.warn('Service worker registration skipped:', err);
         });
       }
 
