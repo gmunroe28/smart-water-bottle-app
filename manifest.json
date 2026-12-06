@@ -1,6 +1,6 @@
 {
-  "name": "StatinSips Smart Hydration",
-  "short_name": "StatinSips",
+  "name": "SippinSync Smart Hydration",
+  "short_name": "SippinSync",
   "description": "Vision AI Smart Water Bottle & Privacy-First Hydration Tracker",
   "start_url": "/smart-water-bottle-app/index.html",
   "scope": "/smart-water-bottle-app/",
