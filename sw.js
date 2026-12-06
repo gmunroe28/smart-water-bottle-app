@@ -1,4 +1,4 @@
-const CACHE_NAME = 'statinsips-pwa-v3';
+const CACHE_NAME = 'statinsips-pwa-v4';
 const ASSETS = [
   '/smart-water-bottle-app/',
   '/smart-water-bottle-app/index.html',
