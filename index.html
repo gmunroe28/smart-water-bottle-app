@@ -114,14 +114,27 @@
       background: #0F172A;
       border: 1px solid #334155;
       color: var(--text-main);
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
     .ble-btn:hover { background: #1E293B; }
+
+    .ble-badge-static {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(6, 78, 59, 0.35);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--emerald);
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+    }
 
     .status-dot {
       width: 8px;
@@ -135,7 +148,7 @@
     .status-dot.error { background: var(--rose); }
 
     .brand-title {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 800;
       letter-spacing: 0.08em;
       color: var(--cyan);
@@ -720,19 +733,16 @@
     </div>
   </div>
 
-  <!-- Dual Bluetooth Header: Bottle Camera + External LED Board -->
+  <!-- Single Unified Bluetooth Header -->
   <header>
     <button id="ble-cam-btn" type="button" class="ble-btn">
       <span id="ble-cam-dot" class="status-dot"></span>
-      <span id="ble-cam-text">📷 Camera BLE</span>
+      <span id="ble-cam-text">🔵 Connect Bottle</span>
     </button>
 
     <div class="brand-title">StatinSips</div>
 
-    <button id="ble-led-btn" type="button" class="ble-btn">
-      <span id="ble-led-dot" class="status-dot"></span>
-      <span id="ble-led-text">📟 LED Board</span>
-    </button>
+    <span class="ble-badge-static">🔒 BLE Safe</span>
   </header>
 
   <main>
@@ -749,7 +759,7 @@
       <!-- External LED Board Live Output Mirror -->
       <div class="led-board">
         <div class="led-header">
-          <span>📟 STATINSIPS LED DISPLAY (BLE BONDED)</span>
+          <span>📟 STATINSIPS LED DISPLAY (BLE SYNCED)</span>
           <span id="led-sync-status" class="text-emerald">● SYNCED</span>
         </div>
         <div id="led-display-readout" class="led-matrix-text">1,250 / 2,680 ML (47%)</div>
@@ -800,7 +810,7 @@
         <div class="row-between">
           <div>
             <h3>📷 Localized Camera Water-Level Sensor</h3>
-            <p class="subtext">Runs strictly in browser — zero video stored or streamed</p>
+            <p class="subtext">Runs strictly on edge — zero video stored or streamed</p>
           </div>
           <span id="bottle-cap-badge" class="pill-badge cyan">750 ml Bottle</span>
         </div>
@@ -811,7 +821,7 @@
         </div>
 
         <div class="vision-preview-box">
-          <p class="subtext" id="vision-status-msg">Upload a bottle photo for local meniscus detection, or simulate an upright camera capture below.</p>
+          <p class="subtext" id="vision-status-msg">Connect to SippinSync via Bluetooth above, upload a bottle photo, or simulate a scan below.</p>
           <img id="bottle-photo-preview" class="hidden" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Bottle level scan preview" />
           <input type="file" id="bottle-image-input" accept="image/*" class="hidden" />
 
@@ -822,7 +832,7 @@
 
           <div class="btn-row-2">
             <button type="button" id="toggle-slosh-btn" class="btn-action amber">🌊 Test Tilt / Slosh Lock</button>
-            <button type="button" id="push-led-btn" class="btn-action">📟 Push Update to LED</button>
+            <button type="button" id="push-led-btn" class="btn-action">📟 Sync Goal to Bottle</button>
           </div>
         </div>
       </div>
@@ -869,7 +879,7 @@
           </div>
         </div>
 
-        <button type="button" id="update-plan-btn" class="btn-full">✨ Update Target &amp; Sync LED Board</button>
+        <button type="button" id="update-plan-btn" class="btn-full">✨ Update Target &amp; Sync Bottle</button>
 
         <div id="suggestions-container" class="plan-box">
           <p id="ai-plan-text"></p>
@@ -1102,11 +1112,54 @@
         sloshBlockedCount: 2,
         visionConfidence: 96,
         camDevice: null,
-        ledDevice: null,
-        ledCharacteristic: null,
         simInterval: null,
-        qualityChart: null
+        qualityChart: null,
+        bottleTx: null,
+        bleBuffer: '',
+        lastGoalSent: null
       };
+
+      // ==================== SIPPINSYNC BOTTLE LINK ====================
+      async function sendToBottle(text) {
+        if (!state.bottleTx) return;
+        try {
+          await state.bottleTx.writeValue(new TextEncoder().encode(text + '\n'));
+        } catch (err) {
+          console.warn('Bottle BLE write failed:', err);
+        }
+      }
+
+      function sendGoalToBottle() {
+        if (!state.bottleTx || state.lastGoalSent === state.targetMl) return;
+        state.lastGoalSent = state.targetMl;
+        sendToBottle(`goal ${state.targetMl}`);
+      }
+
+      function handleBottleLine(line) {
+        let msg;
+        try { msg = JSON.parse(line); } catch (_) { return; }
+        if (!state.aiConsented || typeof msg.ml !== 'number') return;
+
+        const before = state.consumedMl;
+        state.consumedMl = msg.intake;
+        state.bottleCurrentMl = msg.ml;
+        if (typeof msg.conf === 'number') state.visionConfidence = msg.conf;
+        const status = document.getElementById('vision-status-msg');
+
+        if (msg.event === 'sip') {
+          state.validScans += 1;
+          document.getElementById('last-sip-time').textContent =
+            new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          status.innerHTML = `<strong class="text-emerald">✅ Bottle camera:</strong> ${msg.ml} ml left (${msg.level}%) → logged <strong>+${msg.intake - before} ml</strong>.`;
+        } else if (msg.event === 'refill') {
+          status.innerHTML = `<strong class="text-cyan">🔄 Refill detected:</strong> bottle at <strong>${msg.ml} ml</strong>.`;
+        } else if (msg.event === 'baseline') {
+          status.innerHTML = `<strong class="text-cyan">📏 First reading:</strong> bottle at <strong>${msg.ml} ml</strong>.`;
+        } else if (msg.event === 'check') {
+          status.innerHTML = `<strong class="text-muted">ℹ️ No change:</strong> bottle steady at <strong>${msg.ml} ml</strong>.`;
+        }
+        updatePlanAndUI();
+      }
 
       // ==================== UPFRONT CONSENT & MANUAL MODE ====================
       function applyConsentMode(consented) {
@@ -1203,7 +1256,7 @@
         `;
 
         refreshAllUI();
-        transmitToLedBoard();
+        sendGoalToBottle();
       }
 
       // ==================== UI & LED BOARD SYNC ====================
@@ -1247,22 +1300,6 @@
 
         document.getElementById('scan-count-stat').textContent = `${state.validScans} Valid Logs`;
         document.getElementById('slosh-reject-stat').textContent = `${state.sloshBlockedCount} Blocked`;
-      }
-
-      async function transmitToLedBoard() {
-        const pct = Math.min(100, Math.round((state.consumedMl / state.targetMl) * 100));
-        const statusEl = document.getElementById('led-sync-status');
-        statusEl.textContent = `● TX: ${state.consumedMl}ML (${pct}%)`;
-
-        if (state.ledCharacteristic && state.ledCharacteristic.writeValue) {
-          try {
-            const encoder = new TextEncoder();
-            const payload = encoder.encode(`DRANK:${state.consumedMl},GOAL:${state.targetMl},PCT:${pct}\n`);
-            await state.ledCharacteristic.writeValue(payload);
-          } catch (err) {
-            console.warn('LED BLE write failed:', err);
-          }
-        }
       }
 
       // Manual Sip Buttons
@@ -1404,9 +1441,10 @@
       });
 
       document.getElementById('push-led-btn').addEventListener('click', () => {
-        transmitToLedBoard();
+        state.lastGoalSent = null;
+        sendGoalToBottle();
         const statusEl = document.getElementById('led-sync-status');
-        statusEl.textContent = '● PACKET SENT!';
+        statusEl.textContent = '● GOAL SENT!';
         setTimeout(() => {
           statusEl.textContent = '● SYNCED';
         }, 1500);
@@ -1420,6 +1458,7 @@
       });
 
       function performLocalResetAndDelete() {
+        sendToBottle('reset');
         state.consumedMl = 0;
         state.validScans = 0;
         state.sloshBlockedCount = 0;
@@ -1572,69 +1611,51 @@
         const dotEl = document.getElementById('ble-cam-dot');
 
         if (!navigator.bluetooth) {
-          textEl.textContent = '📷 Cam Bonded';
-          dotEl.className = 'status-dot connected';
+          textEl.textContent = 'No BLE here';
+          dotEl.className = 'status-dot error';
+          document.getElementById('vision-status-msg').innerHTML =
+            '<strong class="text-rose">This browser can\'t use Bluetooth.</strong> On iPhone, open this page in the free <strong>Bluefy</strong> browser. Chrome on Android or a computer also works.';
           return;
         }
 
+        const UART = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
         try {
           textEl.textContent = 'Scanning...';
           const device = await navigator.bluetooth.requestDevice({
-            acceptAllDevices: true,
-            optionalServices: ['6e400001-b5a3-f393-e0a9-e50e24dcca9e', '0000181a-0000-1000-8000-00805f9b34fb']
+            filters: [{ namePrefix: 'SippinSync' }],
+            optionalServices: [UART]
           });
           state.camDevice = device;
-          const server = await device.gatt.connect();
-          textEl.textContent = device.name ? device.name.slice(0, 10) : 'Cam Bonded';
-          dotEl.className = 'status-dot connected';
-
-          try {
-            const service = await server.getPrimaryService('6e400001-b5a3-f393-e0a9-e50e24dcca9e');
-            const rxChar = await service.getCharacteristic('6e400003-b5a3-f393-e0a9-e50e24dcca9e');
-            await rxChar.startNotifications();
-            rxChar.addEventListener('characteristicvaluechanged', (ev) => {
-              const raw = new TextDecoder().decode(ev.target.value);
-              const lvlMatch = raw.match(/LVL:(\d+)/i);
-              const stillMatch = raw.match(/STILL:([01])/i);
-              if (stillMatch) state.isNeutralAndStill = stillMatch[1] === '1';
-              if (lvlMatch) processCameraWaterLevel(parseInt(lvlMatch[1], 10), 'BLE Camera AI');
-            });
-          } catch (_) {}
-        } catch (_) {
-          textEl.textContent = '📷 Camera BLE';
-          dotEl.className = 'status-dot';
-        }
-      });
-
-      document.getElementById('ble-led-btn').addEventListener('click', async () => {
-        const textEl = document.getElementById('ble-led-text');
-        const dotEl = document.getElementById('ble-led-dot');
-
-        if (!navigator.bluetooth) {
-          textEl.textContent = '📟 LED Bonded';
-          dotEl.className = 'status-dot connected';
-          return;
-        }
-
-        try {
-          textEl.textContent = 'Scanning...';
-          const device = await navigator.bluetooth.requestDevice({
-            acceptAllDevices: true,
-            optionalServices: ['6e400001-b5a3-f393-e0a9-e50e24dcca9e']
+          device.addEventListener('gattserverdisconnected', () => {
+            state.bottleTx = null;
+            textEl.textContent = '🔵 Connect Bottle';
+            dotEl.className = 'status-dot';
           });
-          state.ledDevice = device;
           const server = await device.gatt.connect();
-          textEl.textContent = device.name ? device.name.slice(0, 10) : 'LED Bonded';
-          dotEl.className = 'status-dot connected';
+          const service = await server.getPrimaryService(UART);
 
-          try {
-            const service = await server.getPrimaryService('6e400001-b5a3-f393-e0a9-e50e24dcca9e');
-            state.ledCharacteristic = await service.getCharacteristic('6e400002-b5a3-f393-e0a9-e50e24dcca9e');
-            transmitToLedBoard();
-          } catch (_) {}
-        } catch (_) {
-          textEl.textContent = '📟 LED Board';
-          dotEl.className = 'status-dot';
+          const fromBottle = await service.getCharacteristic('6e400003-b5a3-f393-e0a9-e50e24dcca9e');
+          await fromBottle.startNotifications();
+          fromBottle.addEventListener('characteristicvaluechanged', (ev) => {
+            state.bleBuffer += new TextDecoder().decode(ev.target.value);
+            let nl;
+            while ((nl = state.bleBuffer.indexOf('\n')) >= 0) {
+              const line = state.bleBuffer.slice(0, nl).trim();
+              state.bleBuffer = state.bleBuffer.slice(nl + 1);
+              if (line) handleBottleLine(line);
+            }
+          });
+
+          state.bottleTx = await service.getCharacteristic('6e400002-b5a3-f393-e0a9-e50e24dcca9e');
+          state.lastGoalSent = null;
+          sendGoalToBottle();
+
+          textEl.textContent = device.name ? device.name.slice(0, 10) : 'SippinSync';
+          dotEl.className = 'status-dot connected';
+        } catch (err) {
+          console.warn('Bottle connect failed:', err);
+          textEl.textContent = '🔵 Connect Bottle';
+          dotEl.className = 'status-dot error';
         }
       });
 
