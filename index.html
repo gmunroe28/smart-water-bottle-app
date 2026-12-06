@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StatinSips | Smart Hydration &amp; Privacy-First Wearable</title>
+  <title>StatinSips | Smart Hydration</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#070B14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="StatinSips" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
       --bg-main: #070B14;
@@ -44,12 +43,10 @@
       padding-bottom: 84px;
     }
 
-    /* Upfront Enhanced Notice Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(3, 7, 18, 0.88);
-      backdrop-filter: blur(8px);
+      background: rgba(3, 7, 18, 0.9);
       z-index: 100;
       display: flex;
       align-items: center;
@@ -65,13 +62,11 @@
       padding: 20px;
       max-width: 400px;
       width: 100%;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
     }
 
     .modal-title {
       font-size: 17px;
       font-weight: 800;
-      color: var(--text-main);
       margin-bottom: 6px;
     }
 
@@ -101,8 +96,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 12px 14px;
-      background: rgba(7, 11, 20, 0.94);
-      backdrop-filter: blur(10px);
+      background: rgba(7, 11, 20, 0.96);
       border-bottom: 1px solid var(--border);
       gap: 6px;
     }
@@ -114,14 +108,12 @@
       background: #0F172A;
       border: 1px solid #334155;
       color: var(--text-main);
-      padding: 5px 11px;
+      padding: 6px 11px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
-
-    .ble-btn:hover { background: #1E293B; }
 
     .ble-badge-static {
       display: flex;
@@ -177,7 +169,6 @@
     }
 
     .card-accent { border-left: 4px solid var(--cyan); }
-    .card-emerald { border-left: 4px solid var(--emerald); }
     .card-purple { border-left: 4px solid var(--purple); }
     .card-kickstarter {
       border-left: 4px solid #05CE78;
@@ -200,7 +191,6 @@
     .text-amber { color: var(--amber); }
     .text-rose { color: var(--rose); }
     .text-purple { color: var(--purple); }
-    .text-muted { color: var(--text-muted); }
     .font-bold { font-weight: 700; }
     .mb-8 { margin-bottom: 8px; }
     .mt-8 { margin-top: 8px; }
@@ -221,23 +211,22 @@
     .pill-badge.rose { color: #FDA4AF; border-color: rgba(244, 63, 94, 0.45); }
     .pill-badge.ks { color: #05CE78; border-color: rgba(5, 206, 120, 0.45); }
 
-    /* Interactive Whale Mascot Stage */
+    /* Whale Mascot Stage */
     .whale-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin-bottom: 4px;
-      position: relative;
+      margin-bottom: 6px;
       cursor: pointer;
       user-select: none;
     }
 
     .whale-svg {
-      width: 132px;
-      height: 98px;
+      width: 128px;
+      height: 94px;
       overflow: visible;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.18s ease;
     }
 
     .whale-stage:active .whale-svg {
@@ -245,7 +234,7 @@
     }
 
     @keyframes whaleBob {
-      0%, 100% { transform: translateY(0px); }
+      0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-4px); }
     }
 
@@ -261,27 +250,26 @@
 
     .spout-drop {
       opacity: 0;
-      transform-origin: center;
     }
 
     .whale-stage.spouting .spout-stream-left {
-      animation: shootStream 0.85s ease-out forwards;
+      animation: shootStream 0.8s ease-out forwards;
     }
 
     .whale-stage.spouting .spout-stream-right {
-      animation: shootStream 0.85s ease-out 0.05s forwards;
+      animation: shootStream 0.8s ease-out 0.05s forwards;
     }
 
     .whale-stage.spouting .spout-drop-1 {
-      animation: popDrop 0.85s ease-out 0.12s forwards;
+      animation: popDrop 0.8s ease-out 0.1s forwards;
     }
 
     .whale-stage.spouting .spout-drop-2 {
-      animation: popDrop 0.85s ease-out 0.18s forwards;
+      animation: popDrop 0.8s ease-out 0.16s forwards;
     }
 
     .whale-stage.spouting .spout-drop-3 {
-      animation: popDrop 0.85s ease-out 0.22s forwards;
+      animation: popDrop 0.8s ease-out 0.2s forwards;
     }
 
     @keyframes shootStream {
@@ -291,21 +279,20 @@
     }
 
     @keyframes popDrop {
-      0% { opacity: 0; transform: translateY(6px) scale(0.4); }
-      45% { opacity: 1; transform: translateY(-6px) scale(1.15); }
-      100% { opacity: 0; transform: translateY(8px) scale(0.6); }
+      0% { opacity: 0; transform: translateY(6px); }
+      45% { opacity: 1; transform: translateY(-6px); }
+      100% { opacity: 0; transform: translateY(8px); }
     }
 
     .whale-hint {
       font-size: 10px;
       color: #67E8F9;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.9);
       border: 1px solid #1E293B;
-      padding: 2px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
-      margin-top: -4px;
+      margin-top: -2px;
       margin-bottom: 8px;
-      transition: all 0.25s ease;
     }
 
     /* Concentric Rings */
@@ -322,7 +309,7 @@
       transform: rotate(-90deg);
     }
 
-    .ring-transition { transition: stroke-dashoffset 0.5s ease; }
+    .ring-transition { transition: stroke-dashoffset 0.45s ease; }
 
     .ring-center {
       position: absolute;
@@ -429,12 +416,6 @@
       background: var(--cyan);
       border-color: var(--cyan);
       color: #042F2E;
-    }
-
-    .btn-action.amber {
-      background: rgba(251, 191, 36, 0.15);
-      border-color: var(--amber);
-      color: var(--amber);
     }
 
     .btn-action.danger {
@@ -580,12 +561,6 @@
     .stat-val-text { font-weight: 600; margin-top: 2px; }
     .tag-label { font-size: 10px; font-weight: 700; }
 
-    .chart-box {
-      height: 185px;
-      margin-top: 10px;
-      position: relative;
-    }
-
     .stat-strip {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -599,6 +574,43 @@
     }
 
     .stat-strip strong { display: block; margin-top: 2px; }
+
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      height: 130px;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 10px 6px 0;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar-fill {
+      width: 100%;
+      max-width: 26px;
+      background: linear-gradient(180deg, var(--cyan), var(--emerald));
+      border-radius: 6px 6px 0 0;
+      transition: height 0.35s ease;
+    }
+
+    .bar-lbl {
+      font-size: 9px;
+      color: var(--text-muted);
+      padding-bottom: 6px;
+    }
 
     input[type="range"] {
       width: 100%;
@@ -648,7 +660,6 @@
     .pref-sub { font-size: 10px; line-height: 1.35; }
     .toggle-check { width: 18px; height: 18px; accent-color: var(--cyan); flex-shrink: 0; cursor: pointer; }
 
-    /* IoT Security & Privacy Nutrition Label */
     .nutrition-label {
       border: 2px solid #E2E8F0;
       background: #090D16;
@@ -728,7 +739,7 @@
 </head>
 <body>
 
-  <!-- Upfront Enhanced Privacy & Sensor Consent Modal -->
+  <!-- Upfront Privacy & Sensor Consent Modal -->
   <div id="consent-modal" class="modal-overlay">
     <div class="modal-card">
       <div class="row-between mb-8">
@@ -762,7 +773,7 @@
   </header>
 
   <main>
-    <!-- ==================== TAB 1: HOME (LOG + CALCULATOR + KICKSTARTER) ==================== -->
+    <!-- ==================== TAB 1: HOME (WHALE + LOG + CALCULATOR + KICKSTARTER) ==================== -->
     <section id="tab-home" class="tab-section">
       <div class="row-between">
         <div>
@@ -774,40 +785,29 @@
 
       <!-- Hydration Log & Interactive Whale Mascot Card -->
       <div class="card">
-        <!-- Interactive Whale Mascot -->
-        <div id="whale-mascot" class="whale-stage" role="button" tabindex="0" aria-label="Tap whale mascot to spout water">
+        <div id="whale-mascot" class="whale-stage" role="button" tabindex="0" aria-label="Tap Wally the Whale to blow water">
           <svg class="whale-svg" viewBox="0 0 180 130">
-            <!-- Water Spout Streams (animated on click) -->
-            <path class="spout-stream spout-stream-left" d="M88 52 Q84 22 62 16" fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" />
-            <path class="spout-stream spout-stream-right" d="M92 52 Q96 22 118 16" fill="none" stroke="#22D3EE" stroke-width="3.5" stroke-linecap="round" />
-            <circle class="spout-drop spout-drop-1" cx="56" cy="23" r="3.5" fill="#67E8F9" />
-            <circle class="spout-drop spout-drop-2" cx="90" cy="12" r="4" fill="#38BDF8" />
-            <circle class="spout-drop spout-drop-3" cx="124" cy="23" r="3.5" fill="#34D399" />
+            <path class="spout-stream spout-stream-left" d="M88 52 Q84 20 60 15" fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" />
+            <path class="spout-stream spout-stream-right" d="M92 52 Q96 20 120 15" fill="none" stroke="#22D3EE" stroke-width="3.5" stroke-linecap="round" />
+            <circle class="spout-drop spout-drop-1" cx="55" cy="22" r="3.5" fill="#67E8F9" />
+            <circle class="spout-drop spout-drop-2" cx="90" cy="11" r="4" fill="#38BDF8" />
+            <circle class="spout-drop spout-drop-3" cx="125" cy="22" r="3.5" fill="#34D399" />
 
-            <!-- Whale Body -->
             <g class="whale-body-group">
-              <!-- Tail -->
               <path d="M134 86 C148 82, 158 68, 166 64 C162 76, 156 84, 152 88 C158 92, 166 98, 170 106 C158 104, 146 96, 134 94 Z" fill="#0284C7" />
-              <!-- Main Body -->
               <path d="M32 86 C32 58, 62 48, 96 52 C122 55, 136 70, 140 88 C140 104, 118 112, 84 112 C50 112, 32 102, 32 86 Z" fill="#0EA5E9" />
-              <!-- Lighter Belly -->
               <path d="M36 92 C48 106, 86 111, 122 103 C106 111, 64 113, 40 99 Z" fill="#BAE6FD" opacity="0.85" />
-              <!-- Blowhole -->
               <ellipse cx="90" cy="52" rx="5" ry="2.2" fill="#0369A1" />
-              <!-- Fin -->
               <path d="M84 92 C78 104, 92 114, 102 106 C96 100, 94 94, 92 90 Z" fill="#0369A1" />
-              <!-- Cute Eye & Cheek -->
               <circle cx="56" cy="80" r="4.2" fill="#0F172A" />
               <circle cx="54.8" cy="78.6" r="1.5" fill="#FFFFFF" />
               <ellipse cx="64" cy="86" rx="4.5" ry="2.5" fill="#F472B6" opacity="0.55" />
-              <!-- Happy Smile -->
               <path d="M38 90 Q46 96 55 91" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" />
             </g>
           </svg>
           <span id="whale-hint-text" class="whale-hint">🐳 Tap Wally the Whale to spout!</span>
         </div>
 
-        <!-- Concentric Hydration Ring -->
         <div class="ring-wrapper">
           <svg viewBox="0 0 200 200">
             <circle cx="100" cy="100" r="84" stroke="#1E293B" stroke-width="14" fill="none" />
@@ -827,12 +827,10 @@
           <span class="legend-item"><span class="dot-emerald"></span>Bottle Level (<span id="bottle-pct-label">60%</span>)</span>
         </div>
 
-        <!-- Subtle Background Status Strip -->
         <div class="bg-sensor-pill" id="vision-status-msg">
           📡 Background Camera &amp; Tilt Guard Active — Ready for SippinSync
         </div>
 
-        <!-- Manual Sip Fallback Controls (Shown only if user declines AI) -->
         <div id="manual-tracker-box" class="hidden">
           <div class="sip-grid">
             <button type="button" class="btn-sip" data-manual-sip="150">+150 ml<span>Manual Sip</span></button>
@@ -848,7 +846,7 @@
         </div>
       </div>
 
-      <!-- De-Identified Biometric Target Calculator -->
+      <!-- De-Identified Hydration Calculator -->
       <div class="card card-accent">
         <div class="row-between">
           <div>
@@ -918,7 +916,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: ANALYTICS ==================== -->
+    <!-- ==================== TAB 2: RINGS & LOGS ==================== -->
     <section id="tab-analytics" class="tab-section hidden">
       <div class="row-between">
         <div>
@@ -983,21 +981,18 @@
         </div>
 
         <div class="stat-strip">
-          <div><span class="subtext">Neutral Scans Today</span><strong id="scan-count-stat" class="text-cyan">5 Valid Scans</strong></div>
+          <div><span class="subtext">Neutral Scans Today</span><strong id="scan-count-stat" class="text-cyan">5 Valid Logs</strong></div>
           <div><span class="subtext">Slosh Rejections</span><strong id="slosh-reject-stat" class="text-amber">2 Blocked</strong></div>
         </div>
 
-        <div class="chart-box">
-          <canvas id="qualityChart"></canvas>
-        </div>
+        <div id="history-bar-chart" class="bar-chart"></div>
       </div>
     </section>
 
-    <!-- ==================== TAB 3: CONTROLS, HARDWARE & PRIVACY LABEL ==================== -->
+    <!-- ==================== TAB 3: CONTROLS & PRIVACY ==================== -->
     <section id="tab-controls" class="tab-section hidden">
       <h2>Controls &amp; Privacy Label</h2>
 
-      <!-- Consumer Choice & Consent Controls -->
       <div class="card card-purple">
         <div class="row-between mb-8">
           <div>
@@ -1038,7 +1033,6 @@
         <p id="privacy-feedback-msg" class="subtext mt-8" style="text-align: center;"></p>
       </div>
 
-      <!-- IoT Security & Privacy Label -->
       <div class="card">
         <h3>📋 IoT Security &amp; Privacy Label</h3>
         <p class="subtext">Standardized transparency disclosure for StatinSips</p>
@@ -1065,7 +1059,6 @@
         </div>
       </div>
 
-      <!-- Background Hardware & IMU Controls -->
       <div class="card">
         <div class="row-between">
           <div>
@@ -1124,44 +1117,51 @@
         visionConfidence: 96,
         camDevice: null,
         simInterval: null,
-        qualityChart: null,
         bottleTx: null,
         bleBuffer: '',
-        lastGoalSent: null
+        lastGoalSent: null,
+        audioCtx: null
       };
 
-      // ==================== INTERACTIVE WHALE MASCOT ====================
+      // ==================== REUSABLE AUDIO + WHALE MASCOT ====================
+      function playSplashChime(startFreq, endFreq) {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!state.audioCtx) state.audioCtx = new AudioContextClass();
+          if (state.audioCtx.state === 'suspended') state.audioCtx.resume();
+
+          const now = state.audioCtx.currentTime;
+          const osc = state.audioCtx.createOscillator();
+          const gain = state.audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(startFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.2);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain);
+          gain.connect(state.audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } catch (_) {}
+      }
+
       const whaleStage = document.getElementById('whale-mascot');
       const whaleHint = document.getElementById('whale-hint-text');
+      let whaleResetTimer = null;
 
       function triggerWhaleSpout() {
         whaleStage.classList.remove('spouting');
-        void whaleStage.offsetWidth; // restart CSS animation cleanly
-        whaleStage.classList.add('spouting');
+        requestAnimationFrame(() => {
+          whaleStage.classList.add('spouting');
+        });
         whaleHint.textContent = '💦 Splash! Stay hydrated!';
+        playSplashChime(520, 1080);
 
-        // Play a gentle water-bubble chime
-        try {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (AudioContextClass) {
-            const ctx = new AudioContextClass();
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(520, ctx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(1040, ctx.currentTime + 0.18);
-            gain.gain.setValueAtTime(0.08, ctx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start();
-            osc.stop(ctx.currentTime + 0.22);
-          }
-        } catch (_) {}
-
-        setTimeout(() => {
+        if (whaleResetTimer) clearTimeout(whaleResetTimer);
+        whaleResetTimer = setTimeout(() => {
           whaleHint.textContent = '🐳 Tap Wally the Whale to spout!';
-        }, 1200);
+        }, 1100);
       }
 
       whaleStage.addEventListener('click', triggerWhaleSpout);
@@ -1198,7 +1198,6 @@
         try { msg = JSON.parse(line); } catch (_) { return; }
         if (!state.aiConsented || typeof msg.ml !== 'number') return;
 
-        // Background tilt/slosh check if reported by hardware
         if (typeof msg.still === 'boolean' && !msg.still) {
           state.isNeutralAndStill = false;
           state.sloshBlockedCount += 1;
@@ -1264,12 +1263,7 @@
 
       document.getElementById('optout-suggestions-toggle').addEventListener('change', (e) => {
         state.suggestionsEnabled = e.target.checked;
-        const box = document.getElementById('suggestions-container');
-        if (state.suggestionsEnabled) {
-          box.classList.remove('hidden');
-        } else {
-          box.classList.add('hidden');
-        }
+        document.getElementById('suggestions-container').classList.toggle('hidden', !state.suggestionsEnabled);
       });
 
       // ==================== DE-IDENTIFIED BIOMETRIC CALCULATOR ====================
@@ -1365,7 +1359,6 @@
         document.getElementById('slosh-reject-stat').textContent = `${state.sloshBlockedCount} Blocked`;
       }
 
-      // Manual Sip Buttons
       document.querySelectorAll('[data-manual-sip]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const ml = parseInt(btn.getAttribute('data-manual-sip') || '250', 10);
@@ -1382,7 +1375,6 @@
         });
       });
 
-      // ==================== BACKGROUND CAMERA WATER-LEVEL HANDLER ====================
       function processCameraWaterLevel(newBottleLevelMl, sourceLabel) {
         if (!state.aiConsented) return;
 
@@ -1500,7 +1492,7 @@
         });
         document.getElementById(`tab-${tabName}`).classList.remove('hidden');
         document.getElementById(`nav-${tabName}`).classList.add('active');
-        if (tabName === 'analytics') renderQualityChart('day');
+        if (tabName === 'analytics') renderBarChart('day');
       }
 
       document.getElementById('nav-home').addEventListener('click', () => switchTab('home'));
@@ -1510,14 +1502,47 @@
       document.getElementById('btn-view-day').addEventListener('click', () => {
         document.getElementById('btn-view-day').classList.add('active');
         document.getElementById('btn-view-week').classList.remove('active');
-        renderQualityChart('day');
+        renderBarChart('day');
       });
 
       document.getElementById('btn-view-week').addEventListener('click', () => {
         document.getElementById('btn-view-week').classList.add('active');
         document.getElementById('btn-view-day').classList.remove('active');
-        renderQualityChart('week');
+        renderBarChart('week');
       });
+
+      function renderBarChart(range) {
+        const container = document.getElementById('history-bar-chart');
+        if (!container) return;
+        const points = range === 'day'
+          ? [
+              { label: '8a', pct: 35 },
+              { label: '10a', pct: 55 },
+              { label: '12p', pct: 70 },
+              { label: '2p', pct: 85 },
+              { label: '4p', pct: 65 },
+              { label: '6p', pct: 90 }
+            ]
+          : [
+              { label: 'Mon', pct: 82 },
+              { label: 'Tue', pct: 91 },
+              { label: 'Wed', pct: 76 },
+              { label: 'Thu', pct: 95 },
+              { label: 'Fri', pct: 88 },
+              { label: 'Sat', pct: 84 },
+              { label: 'Sun', pct: 92 }
+            ];
+
+        container.innerHTML = points
+          .map(
+            (p) => `
+            <div class="bar-col">
+              <div class="bar-fill" style="height: ${p.pct}%;"></div>
+              <span class="bar-lbl">${p.label}</span>
+            </div>`
+          )
+          .join('');
+      }
 
       document.getElementById('tilt-threshold-slider').addEventListener('input', (e) => {
         document.getElementById('tilt-slider-badge').textContent = `±${e.target.value}°`;
@@ -1526,26 +1551,10 @@
       document.getElementById('chime-btn').addEventListener('click', () => {
         const btn = document.getElementById('chime-btn');
         btn.textContent = '🔔 Flashing Bottle LED & Chiming...';
-        try {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (AudioContextClass) {
-            const audioCtx = new AudioContextClass();
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(880, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(1320, audioCtx.currentTime + 0.25);
-            gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.5);
-          }
-        } catch (_) {}
+        playSplashChime(880, 1320);
         setTimeout(() => {
           btn.textContent = '🔊 Flash Bottle LED & Play Chime';
-        }, 2000);
+        }, 1800);
       });
 
       document.getElementById('sim-stream-btn').addEventListener('click', () => {
@@ -1623,62 +1632,8 @@
         }
       });
 
-      function renderQualityChart(range = 'day') {
-        const canvas = document.getElementById('qualityChart');
-        if (!canvas || typeof Chart === 'undefined') return;
-        const ctx = canvas.getContext('2d');
-        if (state.qualityChart) state.qualityChart.destroy();
-
-        const labels =
-          range === 'day'
-            ? ['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM']
-            : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-        const levelData = range === 'day' ? [750, 600, 450, 750, 500, 450] : [620, 580, 600, 540, 590, 610, 570];
-        const confData = range === 'day' ? [98, 96, 97, 99, 95, 96] : [96, 95, 97, 98, 96, 97, 96];
-
-        state.qualityChart = new Chart(ctx, {
-          type: 'line',
-          data: {
-            labels,
-            datasets: [
-              {
-                label: 'Bottle Level (ml)',
-                data: levelData,
-                borderColor: '#22D3EE',
-                backgroundColor: '#22D3EE',
-                tension: 0.4,
-                yAxisID: 'y'
-              },
-              {
-                label: 'Neutral Lock Conf (%)',
-                data: confData,
-                borderColor: '#34D399',
-                backgroundColor: '#34D399',
-                borderDash: [4, 4],
-                tension: 0.4,
-                yAxisID: 'y1'
-              }
-            ]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { labels: { color: '#94A3B8', font: { size: 10 } } }
-            },
-            scales: {
-              x: { grid: { display: false }, ticks: { color: '#94A3B8', font: { size: 10 } } },
-              y: { position: 'left', grid: { color: '#1E293B' }, ticks: { color: '#22D3EE', font: { size: 10 } } },
-              y1: { position: 'right', min: 80, max: 100, grid: { display: false }, ticks: { color: '#34D399', font: { size: 10 } } }
-            }
-          }
-        });
-      }
-
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('sw.js').catch((err) => {
-          console.warn('Service worker registration skipped:', err);
-        });
+        navigator.serviceWorker.register('sw.js').catch(() => {});
       }
 
       updatePlanAndUI();
