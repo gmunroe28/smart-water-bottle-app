@@ -221,49 +221,91 @@
     .pill-badge.rose { color: #FDA4AF; border-color: rgba(244, 63, 94, 0.45); }
     .pill-badge.ks { color: #05CE78; border-color: rgba(5, 206, 120, 0.45); }
 
-    /* External LED Board Preview */
-    .led-board {
-      background: #030712;
-      border: 2px solid #1E293B;
-      border-radius: 14px;
-      padding: 12px;
-      font-family: "Courier New", Courier, monospace;
-      box-shadow: inset 0 0 18px rgba(34, 211, 238, 0.12);
-    }
-
-    .led-header {
+    /* Interactive Whale Mascot Stage */
+    .whale-stage {
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .whale-svg {
+      width: 132px;
+      height: 98px;
+      overflow: visible;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .whale-stage:active .whale-svg {
+      transform: scale(0.93) translateY(3px);
+    }
+
+    @keyframes whaleBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .whale-body-group {
+      animation: whaleBob 3.2s ease-in-out infinite;
+    }
+
+    .spout-stream {
+      stroke-dasharray: 42;
+      stroke-dashoffset: 42;
+      opacity: 0;
+    }
+
+    .spout-drop {
+      opacity: 0;
+      transform-origin: center;
+    }
+
+    .whale-stage.spouting .spout-stream-left {
+      animation: shootStream 0.85s ease-out forwards;
+    }
+
+    .whale-stage.spouting .spout-stream-right {
+      animation: shootStream 0.85s ease-out 0.05s forwards;
+    }
+
+    .whale-stage.spouting .spout-drop-1 {
+      animation: popDrop 0.85s ease-out 0.12s forwards;
+    }
+
+    .whale-stage.spouting .spout-drop-2 {
+      animation: popDrop 0.85s ease-out 0.18s forwards;
+    }
+
+    .whale-stage.spouting .spout-drop-3 {
+      animation: popDrop 0.85s ease-out 0.22s forwards;
+    }
+
+    @keyframes shootStream {
+      0% { stroke-dashoffset: 42; opacity: 1; }
+      55% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: -24; opacity: 0; }
+    }
+
+    @keyframes popDrop {
+      0% { opacity: 0; transform: translateY(6px) scale(0.4); }
+      45% { opacity: 1; transform: translateY(-6px) scale(1.15); }
+      100% { opacity: 0; transform: translateY(8px) scale(0.6); }
+    }
+
+    .whale-hint {
       font-size: 10px;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .led-matrix-text {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: #38BDF8;
-      text-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
-      text-align: center;
-      padding: 4px 0;
-    }
-
-    .led-bar-track {
-      height: 8px;
-      background: #0F172A;
-      border-radius: 4px;
-      overflow: hidden;
-      margin-top: 6px;
+      color: #67E8F9;
+      background: rgba(15, 23, 42, 0.85);
       border: 1px solid #1E293B;
-    }
-
-    .led-bar-fill {
-      height: 100%;
-      width: 47%;
-      background: linear-gradient(90deg, #22D3EE, #34D399);
-      box-shadow: 0 0 10px #22D3EE;
-      transition: width 0.4s ease;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-top: -4px;
+      margin-bottom: 8px;
+      transition: all 0.25s ease;
     }
 
     /* Concentric Rings */
@@ -311,13 +353,24 @@
       gap: 14px;
       font-size: 11px;
       color: var(--text-muted);
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .legend-item { display: flex; align-items: center; gap: 5px; }
     .dot-cyan { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); }
     .dot-emerald { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); }
     .dot-amber { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+
+    .bg-sensor-pill {
+      margin-top: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 10px;
+      color: var(--text-muted);
+      text-align: center;
+    }
 
     /* Manual Fallback Controls */
     .sip-grid {
@@ -353,43 +406,6 @@
     }
 
     .btn-sip.primary span { color: #0F172A; font-weight: 600; }
-
-    /* Camera Vision AI & Stability Gate */
-    .stability-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      margin-top: 10px;
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      background: rgba(6, 78, 59, 0.35);
-      color: var(--emerald);
-    }
-
-    .stability-banner.tilted {
-      border-color: rgba(244, 63, 94, 0.5);
-      background: rgba(136, 19, 55, 0.35);
-      color: #FDA4AF;
-    }
-
-    .vision-preview-box {
-      margin-top: 10px;
-      background: var(--bg-input);
-      border: 1px dashed #334155;
-      border-radius: 12px;
-      padding: 10px;
-      text-align: center;
-    }
-
-    .vision-preview-box img {
-      max-height: 130px;
-      border-radius: 8px;
-      margin: 6px auto;
-      display: block;
-    }
 
     .btn-row-2 {
       display: grid;
@@ -722,7 +738,7 @@
       <div class="modal-title">Welcome to StatinSips</div>
       <p class="subtext">Before enabling smart sensors, please review how your data is protected:</p>
       <ul class="modal-list">
-        <li><strong>Local Camera Processing:</strong> The internal water-level camera runs locally in your browser—raw video or photos are never streamed or saved to external servers.</li>
+        <li><strong>Background Edge Camera:</strong> The internal water-level camera runs locally on the bottle—raw video or photos are never streamed or saved to external servers.</li>
         <li><strong>De-Identified AI Targets:</strong> Only anonymous age, weight, and activity inputs (stripped of personal IDs) are used to calculate daily intake targets.</li>
         <li><strong>Zero Data Brokers:</strong> Your health and hydration metrics are never sold or shared with ad networks.</li>
       </ul>
@@ -746,30 +762,52 @@
   </header>
 
   <main>
-    <!-- ==================== TAB 1: HOME ==================== -->
+    <!-- ==================== TAB 1: HOME (LOG + CALCULATOR + KICKSTARTER) ==================== -->
     <section id="tab-home" class="tab-section">
       <div class="row-between">
         <div>
-          <p class="subtext" id="tracking-mode-subtitle">Local Edge AI + Encrypted BLE</p>
+          <p class="subtext" id="tracking-mode-subtitle">Background Edge AI + Encrypted BLE</p>
           <h1>Hydration Today</h1>
         </div>
         <span class="pill-badge">🔥 5 Day Streak</span>
       </div>
 
-      <!-- External LED Board Live Output Mirror -->
-      <div class="led-board">
-        <div class="led-header">
-          <span>📟 STATINSIPS LED DISPLAY (BLE SYNCED)</span>
-          <span id="led-sync-status" class="text-emerald">● SYNCED</span>
-        </div>
-        <div id="led-display-readout" class="led-matrix-text">1,250 / 2,680 ML (47%)</div>
-        <div class="led-bar-track">
-          <div id="led-bar-fill" class="led-bar-fill"></div>
-        </div>
-      </div>
-
-      <!-- Concentric Progress Ring Card -->
+      <!-- Hydration Log & Interactive Whale Mascot Card -->
       <div class="card">
+        <!-- Interactive Whale Mascot -->
+        <div id="whale-mascot" class="whale-stage" role="button" tabindex="0" aria-label="Tap whale mascot to spout water">
+          <svg class="whale-svg" viewBox="0 0 180 130">
+            <!-- Water Spout Streams (animated on click) -->
+            <path class="spout-stream spout-stream-left" d="M88 52 Q84 22 62 16" fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" />
+            <path class="spout-stream spout-stream-right" d="M92 52 Q96 22 118 16" fill="none" stroke="#22D3EE" stroke-width="3.5" stroke-linecap="round" />
+            <circle class="spout-drop spout-drop-1" cx="56" cy="23" r="3.5" fill="#67E8F9" />
+            <circle class="spout-drop spout-drop-2" cx="90" cy="12" r="4" fill="#38BDF8" />
+            <circle class="spout-drop spout-drop-3" cx="124" cy="23" r="3.5" fill="#34D399" />
+
+            <!-- Whale Body -->
+            <g class="whale-body-group">
+              <!-- Tail -->
+              <path d="M134 86 C148 82, 158 68, 166 64 C162 76, 156 84, 152 88 C158 92, 166 98, 170 106 C158 104, 146 96, 134 94 Z" fill="#0284C7" />
+              <!-- Main Body -->
+              <path d="M32 86 C32 58, 62 48, 96 52 C122 55, 136 70, 140 88 C140 104, 118 112, 84 112 C50 112, 32 102, 32 86 Z" fill="#0EA5E9" />
+              <!-- Lighter Belly -->
+              <path d="M36 92 C48 106, 86 111, 122 103 C106 111, 64 113, 40 99 Z" fill="#BAE6FD" opacity="0.85" />
+              <!-- Blowhole -->
+              <ellipse cx="90" cy="52" rx="5" ry="2.2" fill="#0369A1" />
+              <!-- Fin -->
+              <path d="M84 92 C78 104, 92 114, 102 106 C96 100, 94 94, 92 90 Z" fill="#0369A1" />
+              <!-- Cute Eye & Cheek -->
+              <circle cx="56" cy="80" r="4.2" fill="#0F172A" />
+              <circle cx="54.8" cy="78.6" r="1.5" fill="#FFFFFF" />
+              <ellipse cx="64" cy="86" rx="4.5" ry="2.5" fill="#F472B6" opacity="0.55" />
+              <!-- Happy Smile -->
+              <path d="M38 90 Q46 96 55 91" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" />
+            </g>
+          </svg>
+          <span id="whale-hint-text" class="whale-hint">🐳 Tap Wally the Whale to spout!</span>
+        </div>
+
+        <!-- Concentric Hydration Ring -->
         <div class="ring-wrapper">
           <svg viewBox="0 0 200 200">
             <circle cx="100" cy="100" r="84" stroke="#1E293B" stroke-width="14" fill="none" />
@@ -789,7 +827,12 @@
           <span class="legend-item"><span class="dot-emerald"></span>Bottle Level (<span id="bottle-pct-label">60%</span>)</span>
         </div>
 
-        <!-- Manual Sip Fallback Controls -->
+        <!-- Subtle Background Status Strip -->
+        <div class="bg-sensor-pill" id="vision-status-msg">
+          📡 Background Camera &amp; Tilt Guard Active — Ready for SippinSync
+        </div>
+
+        <!-- Manual Sip Fallback Controls (Shown only if user declines AI) -->
         <div id="manual-tracker-box" class="hidden">
           <div class="sip-grid">
             <button type="button" class="btn-sip" data-manual-sip="150">+150 ml<span>Manual Sip</span></button>
@@ -805,43 +848,11 @@
         </div>
       </div>
 
-      <!-- Local Browser Vision AI Camera & Neutral Stability Gate -->
-      <div id="vision-ai-card" class="card card-emerald">
-        <div class="row-between">
-          <div>
-            <h3>📷 Localized Camera Water-Level Sensor</h3>
-            <p class="subtext">Runs strictly on edge — zero video stored or streamed</p>
-          </div>
-          <span id="bottle-cap-badge" class="pill-badge cyan">750 ml Bottle</span>
-        </div>
-
-        <div id="stability-banner" class="stability-banner">
-          <span id="stability-text">✅ Bottle Neutral (0° Tilt) — Water Still: Recording Enabled</span>
-          <span id="stability-state-tag">READY</span>
-        </div>
-
-        <div class="vision-preview-box">
-          <p class="subtext" id="vision-status-msg">Connect to SippinSync via Bluetooth above, upload a bottle photo, or simulate a scan below.</p>
-          <img id="bottle-photo-preview" class="hidden" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Bottle level scan preview" />
-          <input type="file" id="bottle-image-input" accept="image/*" class="hidden" />
-
-          <div class="btn-row-2">
-            <button type="button" id="upload-photo-btn" class="btn-action cyan">📸 Local Photo Scan</button>
-            <button type="button" id="sim-camera-sip-btn" class="btn-action">🤖 Simulate Camera Scan</button>
-          </div>
-
-          <div class="btn-row-2">
-            <button type="button" id="toggle-slosh-btn" class="btn-action amber">🌊 Test Tilt / Slosh Lock</button>
-            <button type="button" id="push-led-btn" class="btn-action">📟 Sync Goal to Bottle</button>
-          </div>
-        </div>
-      </div>
-
       <!-- De-Identified Biometric Target Calculator -->
       <div class="card card-accent">
         <div class="row-between">
           <div>
-            <h3>🧠 De-Identified Hydration Calculator</h3>
+            <h3>🧠 Hydration Target Calculator</h3>
             <p class="subtext">No name or account needed — age, weight &amp; activity only</p>
           </div>
           <span id="oz-badge" class="pill-badge cyan">91 oz / day</span>
@@ -1054,12 +1065,12 @@
         </div>
       </div>
 
-      <!-- Hardware & IMU Controls -->
+      <!-- Background Hardware & IMU Controls -->
       <div class="card">
         <div class="row-between">
           <div>
             <h3>IMU Neutral Angle Threshold</h3>
-            <p class="subtext">Max tilt allowed before Camera AI pauses logging</p>
+            <p class="subtext">Background tilt guard before Camera AI logs a sip</p>
           </div>
           <span id="tilt-slider-badge" class="pill-badge cyan">±5°</span>
         </div>
@@ -1070,11 +1081,11 @@
           <span>±15° (Relaxed)</span>
         </div>
 
-        <button type="button" id="chime-btn" class="btn-full emerald">🔊 Flash LED Board &amp; Play Chime</button>
+        <button type="button" id="chime-btn" class="btn-full emerald">🔊 Flash Bottle LED &amp; Play Chime</button>
 
         <div class="pref-row mt-8">
           <div>
-            <strong>Autonomous Camera Poll Demo</strong>
+            <strong>Background Camera Poll Demo</strong>
             <p class="subtext pref-sub">Simulate periodic upright bottle scans</p>
           </div>
           <button type="button" id="sim-stream-btn" class="unit-btn active">Start Demo</button>
@@ -1119,11 +1130,58 @@
         lastGoalSent: null
       };
 
-      // ==================== SIPPINSYNC BOTTLE LINK ====================
+      // ==================== INTERACTIVE WHALE MASCOT ====================
+      const whaleStage = document.getElementById('whale-mascot');
+      const whaleHint = document.getElementById('whale-hint-text');
+
+      function triggerWhaleSpout() {
+        whaleStage.classList.remove('spouting');
+        void whaleStage.offsetWidth; // restart CSS animation cleanly
+        whaleStage.classList.add('spouting');
+        whaleHint.textContent = '💦 Splash! Stay hydrated!';
+
+        // Play a gentle water-bubble chime
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            const ctx = new AudioContextClass();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(1040, ctx.currentTime + 0.18);
+            gain.gain.setValueAtTime(0.08, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.22);
+          }
+        } catch (_) {}
+
+        setTimeout(() => {
+          whaleHint.textContent = '🐳 Tap Wally the Whale to spout!';
+        }, 1200);
+      }
+
+      whaleStage.addEventListener('click', triggerWhaleSpout);
+      whaleStage.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerWhaleSpout();
+        }
+      });
+
+      // ==================== SIPPINSYNC BOTTLE LINK (BACKGROUND) ====================
       async function sendToBottle(text) {
         if (!state.bottleTx) return;
+        const data = new TextEncoder().encode(text + '\n');
         try {
-          await state.bottleTx.writeValue(new TextEncoder().encode(text + '\n'));
+          if (state.bottleTx.properties && state.bottleTx.properties.writeWithoutResponse && state.bottleTx.writeValueWithoutResponse) {
+            await state.bottleTx.writeValueWithoutResponse(data);
+          } else {
+            await state.bottleTx.writeValue(data);
+          }
         } catch (err) {
           console.warn('Bottle BLE write failed:', err);
         }
@@ -1140,6 +1198,15 @@
         try { msg = JSON.parse(line); } catch (_) { return; }
         if (!state.aiConsented || typeof msg.ml !== 'number') return;
 
+        // Background tilt/slosh check if reported by hardware
+        if (typeof msg.still === 'boolean' && !msg.still) {
+          state.isNeutralAndStill = false;
+          state.sloshBlockedCount += 1;
+          refreshAllUI();
+          return;
+        }
+        state.isNeutralAndStill = true;
+
         const before = state.consumedMl;
         state.consumedMl = msg.intake;
         state.bottleCurrentMl = msg.ml;
@@ -1150,13 +1217,14 @@
           state.validScans += 1;
           document.getElementById('last-sip-time').textContent =
             new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-          status.innerHTML = `<strong class="text-emerald">✅ Bottle camera:</strong> ${msg.ml} ml left (${msg.level}%) → logged <strong>+${msg.intake - before} ml</strong>.`;
+          status.innerHTML = `<strong class="text-emerald">✅ Background scan:</strong> ${msg.ml} ml left (${msg.level}%) → logged <strong>+${msg.intake - before} ml</strong>`;
+          triggerWhaleSpout();
         } else if (msg.event === 'refill') {
-          status.innerHTML = `<strong class="text-cyan">🔄 Refill detected:</strong> bottle at <strong>${msg.ml} ml</strong>.`;
+          status.innerHTML = `<strong class="text-cyan">🔄 Refill detected:</strong> bottle at <strong>${msg.ml} ml</strong>`;
         } else if (msg.event === 'baseline') {
-          status.innerHTML = `<strong class="text-cyan">📏 First reading:</strong> bottle at <strong>${msg.ml} ml</strong>.`;
+          status.innerHTML = `<strong class="text-cyan">📏 Baseline synced:</strong> bottle at <strong>${msg.ml} ml</strong>`;
         } else if (msg.event === 'check') {
-          status.innerHTML = `<strong class="text-muted">ℹ️ No change:</strong> bottle steady at <strong>${msg.ml} ml</strong>.`;
+          status.innerHTML = `<strong class="text-muted">📡 Background check:</strong> bottle steady at <strong>${msg.ml} ml</strong>`;
         }
         updatePlanAndUI();
       }
@@ -1167,18 +1235,18 @@
         document.getElementById('ai-consent-toggle').checked = consented;
         document.getElementById('consent-modal').classList.add('hidden');
 
-        const visionCard = document.getElementById('vision-ai-card');
         const manualBox = document.getElementById('manual-tracker-box');
         const subtitle = document.getElementById('tracking-mode-subtitle');
+        const statusPill = document.getElementById('vision-status-msg');
 
         if (consented) {
-          visionCard.classList.remove('hidden');
           manualBox.classList.add('hidden');
-          subtitle.textContent = 'Local Edge AI + Encrypted BLE';
+          subtitle.textContent = 'Background Edge AI + Encrypted BLE';
+          statusPill.textContent = '📡 Background Camera & Tilt Guard Active — Ready for SippinSync';
         } else {
-          visionCard.classList.add('hidden');
           manualBox.classList.remove('hidden');
           subtitle.textContent = 'Basic Manual Tracker Mode (AI Declined)';
+          statusPill.textContent = 'Manual Mode Active — Tap a sip button below to log';
           if (state.simInterval) {
             clearInterval(state.simInterval);
             state.simInterval = null;
@@ -1227,7 +1295,6 @@
         const totalMl = Math.round((totalOz * 29.5735) / 10) * 10;
         state.targetMl = totalMl;
         document.getElementById('oz-badge').textContent = `${totalOz} oz / day`;
-        document.getElementById('bottle-cap-badge').textContent = `${state.bottleCapacityMl} ml Bottle`;
         return { totalMl, totalOz, weightLbs, age, activity };
       }
 
@@ -1259,15 +1326,11 @@
         sendGoalToBottle();
       }
 
-      // ==================== UI & LED BOARD SYNC ====================
+      // ==================== UI RING SYNC ====================
       function refreshAllUI() {
         const pct = Math.min(100, Math.round((state.consumedMl / state.targetMl) * 100));
         const bottlePct = Math.min(100, Math.max(0, Math.round((state.bottleCurrentMl / state.bottleCapacityMl) * 100)));
         const remainingMl = Math.max(0, state.targetMl - state.consumedMl);
-
-        document.getElementById('led-display-readout').textContent =
-          `${state.consumedMl.toLocaleString()} / ${state.targetMl.toLocaleString()} ML (${pct}%)`;
-        document.getElementById('led-bar-fill').style.width = `${pct}%`;
 
         document.getElementById('pct-text').textContent = `${pct}%`;
         document.getElementById('consumed-text').textContent = state.consumedMl.toLocaleString();
@@ -1314,18 +1377,17 @@
             hour: '2-digit',
             minute: '2-digit'
           });
+          triggerWhaleSpout();
           updatePlanAndUI();
         });
       });
 
-      // ==================== LOCALIZED CAMERA VISION AI ====================
+      // ==================== BACKGROUND CAMERA WATER-LEVEL HANDLER ====================
       function processCameraWaterLevel(newBottleLevelMl, sourceLabel) {
         if (!state.aiConsented) return;
 
         if (!state.isNeutralAndStill) {
           state.sloshBlockedCount += 1;
-          document.getElementById('vision-status-msg').innerHTML =
-            `<strong class="text-rose">⏸ Scan Ignored:</strong> Bottle is tilted or water is sloshing. Set bottle upright to record.`;
           refreshAllUI();
           return;
         }
@@ -1342,118 +1404,21 @@
             minute: '2-digit'
           });
           document.getElementById('vision-status-msg').innerHTML =
-            `<strong class="text-emerald">✅ ${sourceLabel}:</strong> Detected <strong>${clampedNewLevel} ml</strong> in bottle → Logged <strong>+${drankDelta} ml drank</strong> (zero video retained).`;
+            `<strong class="text-emerald">✅ ${sourceLabel}:</strong> ${clampedNewLevel} ml left → Logged <strong>+${drankDelta} ml</strong>`;
+          triggerWhaleSpout();
         } else if (clampedNewLevel > state.bottleCurrentMl + 30) {
           state.bottleCurrentMl = clampedNewLevel;
           document.getElementById('vision-status-msg').innerHTML =
-            `<strong class="text-cyan">🔄 Refill Detected:</strong> Bottle level updated to <strong>${clampedNewLevel} ml</strong>.`;
-        } else {
-          document.getElementById('vision-status-msg').innerHTML =
-            `<strong class="text-muted">ℹ️ No Change:</strong> Bottle level steady at <strong>${clampedNewLevel} ml</strong>.`;
+            `<strong class="text-cyan">🔄 Refill Detected:</strong> Bottle level updated to <strong>${clampedNewLevel} ml</strong>`;
         }
 
         updatePlanAndUI();
       }
 
-      function analyzeUploadedBottleImage(imgElement) {
-        try {
-          const canvas = document.createElement('canvas');
-          const ctx = canvas.getContext('2d');
-          if (!ctx) return;
-          const w = 100;
-          const h = 200;
-          canvas.width = w;
-          canvas.height = h;
-          ctx.drawImage(imgElement, 0, 0, w, h);
-
-          const imgData = ctx.getImageData(25, 20, 50, 160).data;
-          const rowLuminance = [];
-          for (let y = 0; y < 160; y++) {
-            let sum = 0;
-            for (let x = 0; x < 50; x++) {
-              const idx = (y * 50 + x) * 4;
-              sum += 0.299 * imgData[idx] + 0.587 * imgData[idx + 1] + 0.114 * imgData[idx + 2];
-            }
-            rowLuminance.push(sum / 50);
-          }
-
-          let maxDiff = 0;
-          let meniscusRow = 80;
-          for (let y = 5; y < 155; y++) {
-            const diff = Math.abs(rowLuminance[y + 3] - rowLuminance[y - 3]);
-            if (diff > maxDiff) {
-              maxDiff = diff;
-              meniscusRow = y;
-            }
-          }
-
-          const fillRatio = Math.max(0, Math.min(1, 1 - meniscusRow / 160));
-          const detectedMl = Math.round((fillRatio * state.bottleCapacityMl) / 10) * 10;
-          state.visionConfidence = Math.min(99, Math.max(85, Math.round(85 + maxDiff / 8)));
-          processCameraWaterLevel(detectedMl, 'Local Browser Meniscus Scan');
-        } catch (_) {
-          document.getElementById('vision-status-msg').textContent =
-            'Local image scanned in browser memory.';
-        }
-      }
-
-      document.getElementById('upload-photo-btn').addEventListener('click', () => {
-        document.getElementById('bottle-image-input').click();
-      });
-
-      document.getElementById('bottle-image-input').addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = document.getElementById('bottle-photo-preview');
-          img.onload = () => analyzeUploadedBottleImage(img);
-          img.src = ev.target.result;
-          img.classList.remove('hidden');
-        };
-        reader.readAsDataURL(file);
-      });
-
-      document.getElementById('sim-camera-sip-btn').addEventListener('click', () => {
-        const sipAmount = 150;
-        if (state.bottleCurrentMl < sipAmount) {
-          state.bottleCurrentMl = state.bottleCapacityMl;
-        }
-        const nextLevel = state.bottleCurrentMl - sipAmount;
-        processCameraWaterLevel(nextLevel, 'Local Camera AI');
-      });
-
-      document.getElementById('toggle-slosh-btn').addEventListener('click', () => {
-        state.isNeutralAndStill = !state.isNeutralAndStill;
-        const banner = document.getElementById('stability-banner');
-        const text = document.getElementById('stability-text');
-        const tag = document.getElementById('stability-state-tag');
-
-        if (state.isNeutralAndStill) {
-          banner.classList.remove('tilted');
-          text.textContent = '✅ Bottle Neutral (0° Tilt) — Water Still: Recording Enabled';
-          tag.textContent = 'READY';
-        } else {
-          banner.classList.add('tilted');
-          text.textContent = '⚠️ Tilted (28°) / Water Sloshing — AI Recording Paused';
-          tag.textContent = 'LOCKED';
-        }
-      });
-
-      document.getElementById('push-led-btn').addEventListener('click', () => {
-        state.lastGoalSent = null;
-        sendGoalToBottle();
-        const statusEl = document.getElementById('led-sync-status');
-        statusEl.textContent = '● GOAL SENT!';
-        setTimeout(() => {
-          statusEl.textContent = '● SYNCED';
-        }, 1500);
-      });
-
       document.getElementById('refill-btn').addEventListener('click', () => {
         state.bottleCurrentMl = state.bottleCapacityMl;
         document.getElementById('vision-status-msg').textContent =
-          `Bottle refilled to ${state.bottleCapacityMl} ml. Ready for next neutral scan.`;
+          `Bottle refilled to ${state.bottleCapacityMl} ml — Background sensors ready`;
         refreshAllUI();
       });
 
@@ -1464,10 +1429,6 @@
         state.sloshBlockedCount = 0;
         state.bottleCurrentMl = state.bottleCapacityMl;
         document.getElementById('thirdparty-optin-toggle').checked = false;
-        const previewImg = document.getElementById('bottle-photo-preview');
-        previewImg.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-        previewImg.classList.add('hidden');
-        document.getElementById('bottle-image-input').value = '';
         document.getElementById('last-sip-time').textContent = 'Wiped';
         updatePlanAndUI();
       }
@@ -1477,7 +1438,7 @@
       document.getElementById('delete-data-btn').addEventListener('click', () => {
         performLocalResetAndDelete();
         document.getElementById('privacy-feedback-msg').innerHTML =
-          '<span class="text-rose">🗑️ Local Reset Complete: All hydration records, image previews, and consents wiped.</span>';
+          '<span class="text-rose">🗑️ Local Reset Complete: All hydration records and consents wiped.</span>';
       });
 
       document.getElementById('export-data-btn').addEventListener('click', () => {
@@ -1519,7 +1480,10 @@
           '<span class="text-emerald">✅ Local data &amp; privacy preferences exported (JSON).</span>';
       });
 
-      document.getElementById('update-plan-btn').addEventListener('click', updatePlanAndUI);
+      document.getElementById('update-plan-btn').addEventListener('click', () => {
+        state.lastGoalSent = null;
+        updatePlanAndUI();
+      });
       document.getElementById('user-weight').addEventListener('input', updatePlanAndUI);
       document.getElementById('user-age').addEventListener('input', updatePlanAndUI);
       document.getElementById('user-activity').addEventListener('change', updatePlanAndUI);
@@ -1561,7 +1525,7 @@
 
       document.getElementById('chime-btn').addEventListener('click', () => {
         const btn = document.getElementById('chime-btn');
-        btn.textContent = '🔔 Flashing LED Board & Chiming...';
+        btn.textContent = '🔔 Flashing Bottle LED & Chiming...';
         try {
           const AudioContextClass = window.AudioContext || window.webkitAudioContext;
           if (AudioContextClass) {
@@ -1580,7 +1544,7 @@
           }
         } catch (_) {}
         setTimeout(() => {
-          btn.textContent = '🔊 Flash LED Board & Play Chime';
+          btn.textContent = '🔊 Flash Bottle LED & Play Chime';
         }, 2000);
       });
 
@@ -1602,7 +1566,7 @@
             state.bottleCurrentMl = state.bottleCapacityMl;
           }
           const nextLevel = state.bottleCurrentMl - 100;
-          processCameraWaterLevel(nextLevel, 'Auto Camera Poll');
+          processCameraWaterLevel(nextLevel, 'Background Camera');
         }, 4000);
       });
 
@@ -1614,7 +1578,7 @@
           textEl.textContent = 'No BLE here';
           dotEl.className = 'status-dot error';
           document.getElementById('vision-status-msg').innerHTML =
-            '<strong class="text-rose">This browser can\'t use Bluetooth.</strong> On iPhone, open this page in the free <strong>Bluefy</strong> browser. Chrome on Android or a computer also works.';
+            '<strong class="text-rose">No Bluetooth in this browser.</strong> Open in <strong>Bluefy</strong> on iPhone or <strong>Chrome</strong> on Android/PC.';
           return;
         }
 
