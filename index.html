@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StatinSips | Smart Hydration</title>
+  <title>SippinSync | Smart Hydration</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#070B14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="StatinSips" />
+  <meta name="apple-mobile-web-app-title" content="SippinSync" />
   <style>
     :root {
       --bg-main: #070B14;
@@ -746,7 +746,7 @@
         <span class="pill-badge cyan">PRIVACY &amp; AI NOTICE</span>
         <span class="subtext">No Login Required</span>
       </div>
-      <div class="modal-title">Welcome to StatinSips</div>
+      <div class="modal-title">Welcome to SippinSync</div>
       <p class="subtext">Before enabling smart sensors, please review how your data is protected:</p>
       <ul class="modal-list">
         <li><strong>Background Edge Camera:</strong> The internal water-level camera runs locally on the bottle—raw video or photos are never streamed or saved to external servers.</li>
@@ -767,7 +767,7 @@
       <span id="ble-cam-text">🔵 Connect Bottle</span>
     </button>
 
-    <div class="brand-title">StatinSips</div>
+    <div class="brand-title">SippinSync</div>
 
     <span class="ble-badge-static">🔒 BLE Safe</span>
   </header>
@@ -900,7 +900,7 @@
       <div class="card card-kickstarter">
         <div class="row-between mb-8">
           <div>
-            <h3>🚀 Back StatinSips on Kickstarter</h3>
+            <h3>🚀 Back SippinSync on Kickstarter</h3>
             <p class="subtext">Pre-order early-bird bottles &amp; view our campaign page</p>
           </div>
           <span class="pill-badge ks">LIVE CAMPAIGN</span>
@@ -1035,12 +1035,12 @@
 
       <div class="card">
         <h3>📋 IoT Security &amp; Privacy Label</h3>
-        <p class="subtext">Standardized transparency disclosure for StatinSips</p>
+        <p class="subtext">Standardized transparency disclosure for SippinSync</p>
 
         <div class="nutrition-label">
           <div class="nl-header">
             <h4>Security &amp; Privacy Label</h4>
-            <span class="subtext">Device: StatinSips Smart Hydration Bottle</span>
+            <span class="subtext">Device: SippinSync Smart Hydration Bottle</span>
           </div>
 
           <div class="nl-section-title">Security Mechanisms</div>
@@ -1435,7 +1435,7 @@
 
       document.getElementById('export-data-btn').addEventListener('click', () => {
         const exportPayload = {
-          product: 'StatinSips Smart Hydration Bottle',
+          product: 'SippinSync Smart Hydration Bottle',
           exportedAt: new Date().toISOString(),
           securityAndPrivacyLabel: {
             encryption: 'Encrypted BLE Bonding + HTTPS/TLS',
@@ -1464,7 +1464,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'statinsips-local-data.json';
+        a.download = 'sippinsyncs-local-data.json';
         a.click();
         URL.revokeObjectURL(url);
 
